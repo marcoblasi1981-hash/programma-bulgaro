@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Bulgaro" />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%232563eb'/%3E%3Ctext x='90' y='115' text-anchor='middle' font-size='78' font-family='sans-serif' font-weight='800' fill='white'%3E%D0%91%D0%93%3C/text%3E%3C/svg%3E" />
+  <title>Allenatore Bulgaro — Layout 3 Colonne</title>
+  <style>
+    :root {
+      --bg: #eef2f7;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #059669;
+      --accent-soft: #ecfdf5;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --border: #e2e8f0;
+      --shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(160deg, #e2e8f0 0%, #f8fafc 50%, #e0ecff 100%);
+      color: var(--text);
+      margin: 0;
+      min-height: 100vh;
+      padding: 20px 16px 40px;
+    }
+
+    .layout-3col {
+      max-width: 1460px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(300px, 1fr) minmax(380px, 1.35fr) minmax(320px, 1.05fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 1180px) {
+      .layout-3col {
+        grid-template-columns: 1fr;
+        max-width: 680px;
+      }
+    }
+
+    .col-center {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .calendar-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .cal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cal-month-year {
+      font-size: 1.1rem;
+      font-weight: 800;
+      text-transform: capitalize;
+      color: var(--text);
+    }
+
+    .cal-bg-sub {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .cal-weekdays, .cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+      text-align: center;
+    }
+
+    .cal-weekday {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 3px 0;
+    }
+
+    .cal-day {
+      font-size: 0.82rem;
+      padding: 5px 0;
+      border-radius: 8px;
+      color: var(--text);
+    }
+
+    .cal-day.empty {
+      visibility: hidden;
+    }
+
+    .cal-day.today {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .box-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .box-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .box-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 7px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--card);
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    select, .btn-small {
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    select {
+      flex: 1;
+      min-width: 170px;
+    }
+
+    select:hover, .btn-small:hover {
+      background: #eef2f6;
+    }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .btn-parola {
+      width: 100%;
+      font-size: 1.4rem;
+      font-weight: 800;
+      padding: 18px 16px;
+      border: 2px solid var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-hover);
+      border-radius: 16px;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.2s ease;
+      line-height: 1.3;
+    }
+
+    .btn-parola:hover {
+      background: #dbeafe;
+    }
+
+    .btn-parola:active {
+      transform: scale(0.99);
+    }
+
+    .risultato {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      min-height: 100px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 7px;
+    }
+
+    .bulgaro {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .pronuncia {
+      font-size: 0.98rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .nota {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .btn-audio {
+      margin-top: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-audio:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-hover);
+    }
+
+    .btn-audio.speaking {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: #065f46;
+    }
+
+    .audio-note {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .quiz-prompt {
+      background: var(--primary-soft);
+      border: 2px solid #bfdbfe;
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .quiz-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .quiz-word {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary-hover);
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .choice-row {
+      display: flex;
+      gap: 6px;
+      align-items: stretch;
+    }
+
+    .choice-btn {
+      flex: 1;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .choice-btn:disabled {
+      cursor: default;
+    }
+
+    .choice-btn.correct {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: #065f46;
+    }
+
+    .choice-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: #991b1b;
+    }
+
+    .choice-audio-btn {
+      padding: 0 11px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .choice-audio-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .choice-bg {
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .choice-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .feedback {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-align: center;
+      display: none;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.ok {
+      background: var(--accent-soft);
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    .feedback.ko {
+      background: var(--danger-soft);
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .footer-btns {
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+      justify-content: space-between;
+    }
+
+    .btn-nav {
+      flex: 1;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 11px;
+      background: var(--text);
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .btn-nav:hover {
+      background: #1e293b;
+    }
+
+    .btn-nav.secondary {
+      background: #64748b;
+    }
+
+    .btn-nav.secondary:hover {
+      background: #475569;
+    }
+
+    .alpha-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .letter-tile {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 7px 5px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .letter-tile:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateY(-1px);
+    }
+
+    .letter-pair {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .letter-sound {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .letter-hint {
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .detail-banner {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .num-table-wrap {
+      overflow-x: auto;
+      margin-top: 8px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    table.num-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      text-align: left;
+    }
+
+    table.num-table th {
+      background: #f1f5f9;
+      color: var(--text);
+      font-weight: 800;
+      padding: 8px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    table.num-table td {
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    table.num-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.num-table tr:hover td {
+      background: #f8fafc;
+    }
+
+    .num-val {
+      font-weight: 800;
+      color: var(--primary-hover);
+      white-space: nowrap;
+    }
+
+    .num-bg {
+      font-weight: 800;
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+
+    .num-pron {
+      font-size: 0.73rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .mini-listen {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 3px 7px;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+
+    .mini-listen:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="layout-3col">
+    <section class="card" aria-label="Alfabeto cirillico bulgaro">
+      <div class="box-title-row">
+        <h2 class="box-title">Alfabeto (Аа – Яя)</h2>
+        <span class="box-sub">30 lettere • Clicca</span>
+      </div>
+
+      <div id="alphaGrid" class="alpha-grid"></div>
+
+      <div id="alphaDetail" class="detail-banner hidden">
+        <div>
+          <strong id="alphaDetailTitle" style="font-size:1.02rem;"></strong>
+          <div id="alphaDetailInfo" class="nota"></div>
+        </div>
+        <button id="btnAscoltaLettera" class="btn-audio" type="button">🔊 Ascolta</button>
+      </div>
+    </section>
+
+    <div class="col-center">
+      <section class="calendar-box" aria-label="Calendario mensile">
+        <div class="cal-header">
+          <div id="calMonthYear" class="cal-month-year"></div>
+          <div id="calBgSub" class="cal-bg-sub"></div>
+        </div>
+        <div class="cal-weekdays">
+          <div class="cal-weekday">Lun</div>
+          <div class="cal-weekday">Mar</div>
+          <div class="cal-weekday">Mer</div>
+          <div class="cal-weekday">Gio</div>
+          <div class="cal-weekday">Ven</div>
+          <div class="cal-weekday">Sab</div>
+          <div class="cal-weekday">Dom</div>
+        </div>
+        <div id="calDays" class="cal-days"></div>
+      </section>
+
+      <main class="card">
+        <div class="top-bar">
+          <div class="mode-switch" role="tablist">
+            <button id="btnModeScheda" class="mode-btn active" type="button">Schede</button>
+            <button id="btnModeTest" class="mode-btn" type="button">Test</button>
+          </div>
+          <div id="punteggioBadge" class="meta" style="margin:0;"></div>
+        </div>
+
+        <div class="controls">
+          <select id="filtroCategoria" aria-label="Filtra per categoria"></select>
+          <button id="btnMescola" class="btn-small" type="button">Mescola</button>
+        </div>
+
+        <div id="viewScheda">
+          <div id="contatoreScheda" class="meta"></div>
+          <button id="btnParola" class="btn-parola" type="button"></button>
+          <div id="risultato" class="risultato">
+            <span class="hint">Clicca sul bottone in alto per vedere il bulgaro</span>
+          </div>
+          <div class="footer-btns">
+            <button id="btnPrecedente" class="btn-nav secondary" type="button">← Precedente</button>
+            <button id="btnProssima" class="btn-nav" type="button">Prossima →</button>
+          </div>
+        </div>
+
+        <div id="viewTest" class="hidden">
+          <div id="contatoreTest" class="meta"></div>
+          <div class="quiz-prompt">
+            <div class="quiz-label">Scegli la traduzione corretta in bulgaro</div>
+            <div id="quizParolaIt" class="quiz-word"></div>
+          </div>
+          <div id="scelteContainer" class="choices"></div>
+          <div id="feedbackTest" class="feedback"></div>
+          <div class="footer-btns">
+            <button id="btnProssimaDomanda" class="btn-nav" type="button">Prossima domanda →</button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <section class="card" aria-label="Numeri cardinali e ordinali bulgari">
+      <div class="box-title-row">
+        <h2 class="box-title">Numeri cardinali e ordinali</h2>
+        <select id="filtroNumeri" style="max-width:165px; padding:5px 8px; font-size:0.78rem;">
+          <option value="tutti">Tutti (1–1000)</option>
+          <option value="base">1 – 10</option>
+          <option value="grandi">Decine, 100, 1000</option>
+        </select>
+      </div>
+      <div class="box-sub" style="margin-bottom:6px;">
+        Ordinali: m. (<b>-и / -ия</b>), f. (<b>-а</b>), n. (<b>-о</b>), pl. (<b>-и</b>).
+      </div>
+
+      <div class="num-table-wrap">
+        <table class="num-table">
+          <thead>
+            <tr>
+              <th>N.</th>
+              <th>Cardinale</th>
+              <th>Ordinale</th>
+              <th>Audio</th>
+            </tr>
+          </thead>
+          <tbody id="numTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const parole = [
+      { cat: "Saluti e cortesia", it: "Grazie", bg: "Благодаря / Мерси", pronuncia: "blagodarià / mersì", nota: "" },
+      { cat: "Saluti e cortesia", it: "Prego", bg: "Моля", pronuncia: "mòlya", nota: "" },
+      { cat: "Saluti e cortesia", it: "Benvenuto / Benvenuta / Benvenuti", bg: "Добре дошъл / дошла / дошли", pronuncia: "dobré doshŭl / doshlà / doshlì", nota: "" },
+      { cat: "Saluti e cortesia", it: "Ben trovato / Ben trovati", bg: "Добре заварил / заварила / заварили", pronuncia: "dobré zavàril / a / i", nota: "In risposta a benvenuto" },
+      { cat: "Saluti e cortesia", it: "Buon viaggio", bg: "Приятно пътуване / На добър път", pronuncia: "priyàtno pŭtùvane / na dobŭr pŭt", nota: "Път = strada" },
+      { cat: "Saluti e cortesia", it: "Buona fortuna (in bocca al lupo)", bg: "На добър час!", pronuncia: "na dobŭr chàs", nota: "" },
+      { cat: "Saluti e cortesia", it: "Con piacere", bg: "С удоволствие", pronuncia: "s udovòlstvie", nota: "" },
+      { cat: "Saluti e cortesia", it: "Per favore", bg: "Ако обичате", pronuncia: "ako obìchate", nota: "" },
+      { cat: "Saluti e cortesia", it: "Mi scusi / Scusate", bg: "Извинете (ме)", pronuncia: "izvinéte (me)", nota: "" },
+      { cat: "Saluti e cortesia", it: "Scusa", bg: "Извинявай", pronuncia: "izvìnyavay", nota: "Informale" },
+      { cat: "Saluti e cortesia", it: "Piacere di conoscerti / conoscerla", bg: "Радвам се / Приятно ми е да се запознаем", pronuncia: "ràdvam se / priyàtno mi e da se zapòznaem", nota: "" },
+      { cat: "Saluti e cortesia", it: "Piacere (mio / nostro)", bg: "Приятно ми / ни е", pronuncia: "priyàtno mi / ni e", nota: "" },
+      { cat: "Saluti e cortesia", it: "Piacere anche mio", bg: "И на мен ми е приятно!", pronuncia: "i na mén mi e priyàtno", nota: "" },
+      { cat: "Saluti e cortesia", it: "Buongiorno (al mattino)", bg: "Добро утро", pronuncia: "dobrò utro", nota: "" },
+      { cat: "Saluti e cortesia", it: "Buon giorno / buon pomeriggio", bg: "Добър ден / Приятен ден / Лек ден", pronuncia: "dòbŭr / priyàten / lèk dèn", nota: "" },
+      { cat: "Saluti e cortesia", it: "Altrettanto / Anche a Lei", bg: "И на Вас (също)", pronuncia: "i na vàs (sŭshto)", nota: "" },
+      { cat: "Saluti e cortesia", it: "Come stai? / Come state?", bg: "Как си? / Как сте?", pronuncia: "kak sì? / kak stè?", nota: "" },
+      { cat: "Saluti e cortesia", it: "Buonasera", bg: "Добър вечер", pronuncia: "dòbŭr vècher", nota: "" },
+      { cat: "Saluti e cortesia", it: "Buona notte / Notte serena", bg: "Лека нощ / Спокойна нощ", pronuncia: "lèka nòsht / spokòyna nòsht", nota: "" },
+      { cat: "Saluti e cortesia", it: "Buon fine settimana / weekend", bg: "Приятен уикенд / Приятна събота и неделя", pronuncia: "priyàten uìkend / priyàtna sŭbota i nedèlya", nota: "Fine settimana = края на седмицата" },
+      { cat: "Saluti e cortesia", it: "Ciao (all'arrivo / tra amici)", bg: "Здравей / Здрасти", pronuncia: "zdravèy / zdràsti", nota: "Здравейте per più persone o tono formale" },
+      { cat: "Saluti e cortesia", it: "Ciao (quando si va via, informale)", bg: "Чао", pronuncia: "chào", nota: "" },
+      { cat: "Saluti e cortesia", it: "Salve (all'arrivo, formale)", bg: "Привет", pronuncia: "privèt", nota: "" },
+      { cat: "Saluti e cortesia", it: "A dopo / A più tardi", bg: "До после", pronuncia: "do pòsle", nota: "" },
+      { cat: "Saluti e cortesia", it: "A presto", bg: "До скоро", pronuncia: "do skòro", nota: "" },
+      { cat: "Saluti e cortesia", it: "Arrivederci", bg: "Довиждане", pronuncia: "dovìzhdane", nota: "" },
+      { cat: "Saluti e cortesia", it: "Tante belle cose", bg: "Всичко хубаво!", pronuncia: "vsìchko hùbavo", nota: "" },
+      { cat: "Saluti e cortesia", it: "Alla prossima (informale)", bg: "До нови срещи", pronuncia: "do nòvi srèshti", nota: "" },
+      { cat: "Saluti e cortesia", it: "Alla prossima volta", bg: "До следващия път", pronuncia: "do slèdvashtiya pŭt", nota: "" },
+      { cat: "Saluti e cortesia", it: "A domani", bg: "До утре", pronuncia: "do ùtre", nota: "" },
+      { cat: "Saluti e cortesia", it: "Ci vediamo domani", bg: "Ще се видим утре", pronuncia: "shtè se vìdim ùtre", nota: "" },
+      { cat: "Saluti e cortesia", it: "Saluto / Saluti", bg: "Поздрав / Поздрави", pronuncia: "pòzdrav / pòzdravi", nota: "" },
+      { cat: "Saluti e cortesia", it: "Ci vediamo la prossima settimana", bg: "Ще се видим другата / следващата седмица", pronuncia: "shtè se vìdim drùgata / slèdvashtata sèdmitsa", nota: "" },
+      { cat: "Pronomi e domande", it: "Io / Tu / Lui / Lei / Esso (neutro)", bg: "Аз / Ти / Той / Тя / То", pronuncia: "az / ti / toy / tya / to", nota: "Singolare" },
+      { cat: "Pronomi e domande", it: "Noi / Voi / Loro", bg: "Ние / Вие / Те", pronuncia: "nìe / vìe / tè", nota: "Plurale (Вие si usa anche per cortesia)" },
+      { cat: "Pronomi e domande", it: "Chi? (m. / f. / n. / pl.)", bg: "Кой? / Коя? / Кое? / Кои?", pronuncia: "kòy? / koyà? / koè? / koì?", nota: "" },
+      { cat: "Pronomi e domande", it: "Che tipo / Che cosa? (m. / f. / n. / pl.)", bg: "Какъв? / Каква? / Какво? / Какви?", pronuncia: "kakŭ̀v? / kakvà? / kakvò? / kakvì?", nota: "" },
+      { cat: "Pronomi e domande", it: "Quanto / Quanti?", bg: "Колко?", pronuncia: "kòlko?", nota: "" },
+      { cat: "Pronomi e domande", it: "Dove?", bg: "Къде?", pronuncia: "kŭdè?", nota: "" },
+      { cat: "Pronomi e domande", it: "Quando?", bg: "Кога?", pronuncia: "kogà?", nota: "" },
+      { cat: "Pronomi e domande", it: "Come?", bg: "Как?", pronuncia: "kàk?", nota: "" },
+      { cat: "Pronomi e domande", it: "Questo / Questa / Questo / Questi (vicino)", bg: "Този / Тази / Това / Тези", pronuncia: "tòzi / tàzi / tovà / tèzi", nota: "Dimostrativi vicini" },
+      { cat: "Pronomi e domande", it: "Quello / Quella / Quello / Quegli (lontano)", bg: "Онзи / Онази / Онова / Онези", pronuncia: "ònzi / onàzi / onovà / onèzi", nota: "Dimostrativi lontani" },
+      { cat: "Tempo (Giorni, mesi, stagioni)", it: "Giorno / Giorni", bg: "Ден / Дни", pronuncia: "dèn / dnì", nota: "" },
+      { cat: "Tempo (Giorni, mesi, stagioni)", it: "Settimana", bg: "Седмица", pronuncia: "sèdmitsa", nota: "" },
+      { cat: "Tempo (Giorni, mesi, stagioni)", it: "Lunedì", bg: "Понеделник", pronuncia: "ponedèlnik", nota: "" },
+      { cat: "Tempo (Giorni, mesi, stagioni)", it: "Martedì", bg: "Вторник", pronuncia: "ftòrnik", nota: "" },
+      { cat: "Tempo (Giorni, mesi, stagioni)", it: "Mercoledì", bg: "Сряда", pronuncia: "sryàda", nota: "" },
+      { cat: "Tempo (Giorni, mesi, stagioni)", it: "Giovedì", bg: "Четвъртък", pronuncia: "chetvŭ̀rtŭk", nota: "" },
+      { cat: "Tempo (Giorni, mesi, stagioni)", it: "Venerdì", bg: "Петък", pronuncia: "pètŭk", nota: "" },
+      { cat: "Tempo (Giorni, mesi, stagioni)", it: "Sabato", bg: "Събота", pronuncia: "sŭ̀bota", nota: "" },
+      { cat: "Tempo (Giorni, mesi, stagioni)", it: "Domenica", bg: "Неделя", pronuncia: "nedèlya", nota: "" },
+      { cat: "Tempo (Giorni, mesi, stagioni)", it: "Gennaio", bg: "Януари", pronuncia: "yanuàri", nota: "" },
+      { cat: "Tempo (Giorni, mesi, stagioni)", it: "Febbraio", bg: "Февруари", pronuncia: "fevruàri", nota: "" },
+      { cat: "Tempo (Giorni, mesi, stagioni)", it: "Marzo", bg: "Март", pronuncia: "màrt", nota: "" },
+      { cat: "Tempo (Giorni, mesi, stagioni)", it: "Aprile", bg: "Април", pronuncia: "aprìl", nota: "" },
+      { cat: "Tempo (Giorni, mesi, stagioni)", it: "Maggio", bg: "Май", pronuncia: "mày", nota: "" },
+      { cat: "Tempo (Giorni, mesi, stagioni)", it: "Giugno", bg: "Юни", pronuncia: "yùni", nota: "" },
+      { cat: "Tempo (Giorni, mesi, stagioni)", it: "Luglio", bg: "Юли", pronuncia: "yùli", nota: "" },
+      { cat: "Tempo (Giorni, mesi, stagioni)", it: "Agosto", bg: "Август", pronuncia: "àvgust", nota: "" },
+      { cat: "Tempo (Giorni, mesi, stagioni)", it: "Settembre", bg: "Септември", pronuncia: "septèmvri", nota: "" },
+      { cat: "Tempo (Giorni, mesi, stagioni)", it: "Ottobre", bg: "Октомври", pronuncia: "oktòmvri", nota: "" },
+      { cat: "Tempo (Giorni, mesi, stagioni)", it: "Novembre", bg: "Ноември", pronuncia: "noèmvri", nota: "" },
+      { cat: "Tempo (Giorni, mesi, stagioni)", it: "Dicembre", bg: "Декември", pronuncia: "dekèmvri", nota: "" },
+      { cat: "Tempo (Giorni, mesi, stagioni)", it: "Anno / Stagione", bg: "Година / Сезон", pronuncia: "godìna / sezòn", nota: "" },
+      { cat: "Tempo (Giorni, mesi, stagioni)", it: "Inverno (l'inverno)", bg: "Зима (зимата)", pronuncia: "zìma (zìmata)", nota: "" },
+      { cat: "Tempo (Giorni, mesi, stagioni)", it: "Primavera (la primavera)", bg: "Пролет (пролетта)", pronuncia: "pròlet (prolettà)", nota: "" },
+      { cat: "Tempo (Giorni, mesi, stagioni)", it: "Estate (l'estate)", bg: "Лято (лятото)", pronuncia: "lyàto (lyàtoto)", nota: "" },
+      { cat: "Tempo (Giorni, mesi, stagioni)", it: "Autunno (l'autunno)", bg: "Есен (есента)", pronuncia: "èsen (esentà)", nota: "" },
+      { cat: "Famiglia", it: "Padre", bg: "Баща", pronuncia: "bashtà", nota: "M.р." },
+      { cat: "Famiglia", it: "Mamma", bg: "Мама", pronuncia: "màma", nota: "Ж.р." },
+      { cat: "Famiglia", it: "Fratello / Sorella", bg: "Брат / Сестра", pronuncia: "bràt / sestrà", nota: "" },
+      { cat: "Famiglia", it: "Zia / Zio (fratello del padre) / Zio (marito della zia)", bg: "Леля / Чичо / Вуйчо", pronuncia: "lèlya / chìcho / vùychо", nota: "" },
+      { cat: "Famiglia", it: "Nonno / Nonna", bg: "Дядо / Баба", pronuncia: "dyàdo / bàba", nota: "" },
+      { cat: "Famiglia", it: "Cugino / Cugina", bg: "Братовчед / Братовчедка", pronuncia: "bratovchèd / bratovchèdka", nota: "" },
+      { cat: "Famiglia", it: "Figlia / Figlio / Bambino", bg: "Дъщеря / Син / Бебе", pronuncia: "dŭshteryà / sìn / bèbe", nota: "" },
+      { cat: "Verbi", it: "Essere", bg: "Съм", pronuncia: "sŭ̀m", nota: "In bulgaro non c'è infinito: si usa la 1ª persona singolare" },
+      { cat: "Verbi", it: "Parlare", bg: "Говоря", pronuncia: "govorỳa", nota: "" },
+      { cat: "Verbi", it: "Bere / Mangiare / Cantare", bg: "Пия / Ям / Пея", pronuncia: "pìya / yàm / pèya", nota: "" },
+      { cat: "Verbi", it: "Lavorare / Amare / Vedere", bg: "Работя / Обичам / Виждам", pronuncia: "rabòtya / obìcham / vìzhdam", nota: "" },
+      { cat: "Verbi", it: "Vivere / Avere / Chiamarsi", bg: "Живея / Имам / Казвам се", pronuncia: "zhivèya / ìmam / kàzvam se", nota: "" },
+      { cat: "Verbi", it: "Toccare", bg: "Пипам / Докосвам", pronuncia: "pìpam / dokòsvam", nota: "" },
+      { cat: "Verbi", it: "Capire / Piacere / Partecipare", bg: "Разбирам / Харесвам / Участвам", pronuncia: "razbìram / harèsvam / uchàstvam", nota: "" },
+      { cat: "Verbi", it: "Apprezzare / Rallegrarsi / Volere", bg: "Оценявам / Радвам се / Искам", pronuncia: "otsenyàvam / ràdvam se / ìskam", nota: "" },
+      { cat: "Verbi", it: "Ascoltare / Sentire", bg: "Слушам / Чувам", pronuncia: "slùsham / chùvam", nota: "" },
+      { cat: "Verbi", it: "Andare / Correre (maratona) / Correre (per salute)", bg: "Отивам / Бягам / Тичам", pronuncia: "otìvam / byàgam / tìcham", nota: "" },
+      { cat: "Verbi", it: "Venire / Comprare / Scrivere / Leggere", bg: "Идвам / Купувам / Пиша / Чета", pronuncia: "ìdvam / kupùvam / pìsha / chetà", nota: "" },
+      { cat: "Verbi", it: "Chiacchierare / Cercare / Domandare", bg: "Разговарям / Търся / Питам", pronuncia: "razgovàryam / tŭ̀rsya / pìtam", nota: "" },
+      { cat: "Verbi", it: "Offrire / Accettare / Chiamare", bg: "Предлагам / Приемам / Обаждам се", pronuncia: "predlàgam / prièmam / obàzhdam se", nota: "" },
+      { cat: "Verbi", it: "Compilare / Trovarsi / Usare / Visitare", bg: "Попълвам / Намирам се / Ползвам / Посетя", pronuncia: "popŭ̀lvam / namìram se / pòlvam / posetyà", nota: "" },
+      { cat: "Verbi", it: "Scendere / Continuare / Girare / Attraversare", bg: "Слизам / Продължавам / Завивам / Пресичам", pronuncia: "slìzam / prodŭlzhàvam / zavìvam / presìcham", nota: "" },
+      { cat: "Verbi", it: "Entrare / Uscire / Dormire / Guardare", bg: "Влизам / Излизам / Спя / Гледам", pronuncia: "vlìzam / izlìzam / spyà / glèdam", nota: "" },
+      { cat: "Aggettivi e avverbi", it: "Bello / Bella / Bello / Belli", bg: "Красив / Красива / Красиво / Красиви", pronuncia: "krasìv / krasìva / krasìvo / krasìvi", nota: "" },
+      { cat: "Aggettivi e avverbi", it: "Profumato / Occupato / Vecchio", bg: "Ароматно / Зает / Стар", pronuncia: "aromàtno / zaèt / stàr", nota: "" },
+      { cat: "Aggettivi e avverbi", it: "Grande / Doppio / Senza fili / Gratuito", bg: "Голям / Двойна / Безжичен / Безплатен", pronuncia: "golyàm / dvòyna / bezzhìchen / bezplàten", nota: "" },
+      { cat: "Aggettivi e avverbi", it: "Comodo (il più comodo)", bg: "Удобен (най-удобен)", pronuncia: "udòben (này-udòben)", nota: "" },
+      { cat: "Aggettivi e avverbi", it: "Qui / Lì / Sopra / Sotto", bg: "Тук / Там / Горе / Долу", pronuncia: "tùk / tàm / gòre / dòlu", nota: "" },
+      { cat: "Aggettivi e avverbi", it: "Dentro / A sinistra / A destra / Diritto", bg: "Вътре / Наляво / Надясно / Направо", pronuncia: "vŭ̀tre / nalyàvo / nadyàsno / napràvo", nota: "" },
+      { cat: "Aggettivi e avverbi", it: "Da nessuna parte / Da qualche parte / Dappertutto", bg: "Никъде / Някъде / Навсякъде", pronuncia: "nìkŭde / nyàkŭde / navsyakŭ̀de", nota: "" },
+      { cat: "Aggettivi e avverbi", it: "Oggi / Domani / Ieri / Dopodomani", bg: "Днес / Утре / Вчера / Вдругиден", pronuncia: "dnès / ùtre / vchèra / vdrugìden", nota: "" },
+      { cat: "Aggettivi e avverbi", it: "Mai / Un tempo / Sempre / Presto / Tardi", bg: "Никога / Някога / Винаги / Рано / Късно", pronuncia: "nìkoga / nyàkoga / vìnagi / ràno / kŭ̀sno", nota: "" },
+      { cat: "Aggettivi e avverbi", it: "Bene / Male / Velocemente / Lentamente", bg: "Добре / Зле / Бързо / Бавно", pronuncia: "dobrè / zlè / bŭ̀rzo / bàvno", nota: "" },
+      { cat: "Aggettivi e avverbi", it: "Piano piano / Così / Insieme / Così così", bg: "Лека-полека / Така / Заедно / Горе-долу", pronuncia: "lèka-polèka / takà / zàedno / gòre-dòlu", nota: "" },
+      { cat: "Aggettivi e avverbi", it: "Poco / Molto / Ultimamente / Di fronte", bg: "Малко / Много / Напоследък / Отсреща", pronuncia: "màlko / mnògo / naposlèdŭk / otsrèshta", nota: "" },
+      { cat: "Parole e plurali", it: "Casa (plurale)", bg: "Къща / Дом (домове) / Жилище", pronuncia: "kŭ̀shta / dòm (domòve) / zhilìshte", nota: "" },
+      { cat: "Parole e plurali", it: "Acqua / Pane / Caffè / Tè", bg: "Вода / Хляб / Кафе / Чай", pronuncia: "vodà / hlyàb / kafè / chày", nota: "" },
+      { cat: "Parole e plurali", it: "Amico / Amica / Città / Paese (piccolo)", bg: "Приятел / Приятелка / Град / Село", pronuncia: "priyàtel / priyàtelka / gràd / selò", nota: "" },
+      { cat: "Parole e plurali", it: "Telefono / Macchina / Autobus / Treno", bg: "Телефон / Кола / Автобус / Влак", pronuncia: "telefòn / kolà / avtobùs / vlàk", nota: "" },
+      { cat: "Parole e plurali", it: "Soldi / Chiave / Pioggia / Frutta", bg: "Пари / Ключ / Дъжд / Плод", pronuncia: "parì / klyùch / dŭ̀zhd / plòd", nota: "" },
+      { cat: "Parole e plurali", it: "Spiaggia / Entrata / Uscita / Computer", bg: "Плаж / Вход / Изход / Компютър", pronuncia: "plàzh / vhòd / ìzhod / kompyùtŭr", nota: "" },
+      { cat: "Parole e plurali", it: "Sedia / Libro / Messaggio / Stanza", bg: "Стол / Книга / Съобщение / Стая", pronuncia: "stòl / knìga / sŭobshtènie / stàya", nota: "" },
+      { cat: "Parole e plurali", it: "Password / Indirizzo / Piano / Ascensore", bg: "Парола / Адрес / Етаж / Асансьор", pronuncia: "paròla / àdres / et àzh / asansyòr", nota: "" },
+      { cat: "Parole e plurali", it: "Fermata / Semaforo / Colore / Edificio", bg: "Спирка / Светофар / Цвят / Сграда", pronuncia: "spìrka / svetofàr / tsvyàt / sgràda", nota: "" },
+      { cat: "Parole e plurali", it: "Eccezioni plurale: gamba, mano, fiore, occhio, orecchio", bg: "Крака / Ръце / Цветя / Очи / Уши", pronuncia: "krakà / rŭtsè / tsvetyà / ochì / ushì", nota: "Singolare: крак, ръка, цвете, око, ухо" }
+    ];
+
+    const alfabetoBg = [
+      { pair: "А а", nome: "а", suono: "/a/", nota: "come 'a' in casa" },
+      { pair: "Б б", nome: "бъ", suono: "/b/", nota: "come 'b' in barca" },
+      { pair: "В в", nome: "въ", suono: "/v/", nota: "come 'v' in vino" },
+      { pair: "Г г", nome: "гъ", suono: "/g/", nota: "come 'g' in gatto" },
+      { pair: "Д д", nome: "дъ", suono: "/d/", nota: "come 'd' in dado" },
+      { pair: "Е е", nome: "е", suono: "/ɛ/", nota: "come 'e' aperta" },
+      { pair: "Ж ж", nome: "жъ", suono: "/ʒ/", nota: "come 'j' francese (dolce)" },
+      { pair: "З з", nome: "зъ", suono: "/z/", nota: "come 's' sonora in rosa" },
+      { pair: "И и", nome: "и", suono: "/i/", nota: "come 'i' in vino" },
+      { pair: "Й й", nome: "и кратко", suono: "/j/", nota: "come 'i' breve / 'y'" },
+      { pair: "К к", nome: "къ", suono: "/k/", nota: "come 'c' dura in casa" },
+      { pair: "Л л", nome: "лъ", suono: "/l/", nota: "come 'l' in luna" },
+      { pair: "М м", nome: "мъ", suono: "/m/", nota: "come 'm' in mano" },
+      { pair: "Н н", nome: "нъ", suono: "/n/", nota: "come 'n' in nave" },
+      { pair: "О о", nome: "о", suono: "/ɔ/", nota: "come 'o' in porta" },
+      { pair: "П п", nome: "пъ", suono: "/p/", nota: "come 'p' in pane" },
+      { pair: "Р р", nome: "ръ", suono: "/r/", nota: "come 'r' vibrante" },
+      { pair: "С с", nome: "съ", suono: "/s/", nota: "come 's' sorda in sole" },
+      { pair: "Т т", nome: "тъ", suono: "/t/", nota: "come 't' in tavolo" },
+      { pair: "У у", nome: "у", suono: "/u/", nota: "come 'u' in uva" },
+      { pair: "Ф ф", nome: "фъ", suono: "/f/", nota: "come 'f' in faro" },
+      { pair: "Х х", nome: "хъ", suono: "/x/", nota: "come 'ch' aspro / 'h'" },
+      { pair: "Ц ц", nome: "цъ", suono: "/ts/", nota: "come 'tz' / 'z' in pizza" },
+      { pair: "Ч ч", nome: "чъ", suono: "/tʃ/", nota: "come 'c' dolce in cena" },
+      { pair: "Ш ш", nome: "шъ", suono: "/ʃ/", nota: "come 'sc' in scena" },
+      { pair: "Щ щ", nome: "щъ", suono: "/ʃt/", nota: "suono 'sht' unito" },
+      { pair: "Ъ ъ", nome: "ер голям", suono: "/ɤ/", nota: "vocale centrale chiusa" },
+      { pair: "Ь ь", nome: "ер малък", suono: "segno", nota: "palatalizza 'о' (es. ьо)" },
+      { pair: "Ю ю", nome: "ю", suono: "/ju/", nota: "come 'iu' in iuta" },
+      { pair: "Я я", nome: "я", suono: "/ja/", nota: "come 'ia' in piano" }
+    ];
+
+    const numeriBg = [
+      { gruppo: "base", n: "1", card: "един / една / едно", pronCard: "edìn / ednà / ednò", ord: "първи / първа / първо", pronOrd: "pŭ̀rvi / pŭ̀rva / pŭ̀rvo" },
+      { gruppo: "base", n: "2", card: "два / две", pronCard: "dvà / dvě", ord: "втори / втора / второ", pronOrd: "ftòri / ftòra / ftòro" },
+      { gruppo: "base", n: "3", card: "три", pronCard: "trì", ord: "трети / трета / трето", pronOrd: "trèti / trèta / trèto" },
+      { gruppo: "base", n: "4", card: "четири", pronCard: "chètiri", ord: "четвърти / -а / -о", pronOrd: "chetvŭ̀rti" },
+      { gruppo: "base", n: "5", card: "пет", pronCard: "pèt", ord: "пети / пета / пето", pronOrd: "pèti / pèta / pèto" },
+      { gruppo: "base", n: "6", card: "шест", pronCard: "shèst", ord: "шести / шеста / шесто", pronOrd: "shèsti / shèsta / shèsto" },
+      { gruppo: "base", n: "7", card: "седем", pronCard: "sèdem", ord: "седми / седма / седмо", pronOrd: "sèdmi / sèdma / sèdmo" },
+      { gruppo: "base", n: "8", card: "осем", pronCard: "òsem", ord: "осми / осма / осмо", pronOrd: "òsmi / òsma / òsmo" },
+      { gruppo: "base", n: "9", card: "девет", pronCard: "dèvet", ord: "девети / девета / девето", pronOrd: "devèti / devèta / devèto" },
+      { gruppo: "base", n: "10", card: "десет", pronCard: "dèset", ord: "десети / десета / десето", pronOrd: "desèti / desèta / desèto" },
+      { gruppo: "grandi", n: "20", card: "двадесет", pronCard: "dvàdeset", ord: "двадесети / -а / -о", pronOrd: "dvadesèti" },
+      { gruppo: "grandi", n: "30", card: "тридесет", pronCard: "trìdeset", ord: "тридесети / -а / -о", pronOrd: "tridesèti" },
+      { gruppo: "grandi", n: "100", card: "сто", pronCard: "stò", ord: "стотен / стотна / стотно", pronOrd: "stòten / stòtna / stòtno" },
+      { gruppo: "grandi", n: "1000", card: "хиляда", pronCard: "hilyàda", ord: "хиляден / -дна / -дно", pronOrd: "hilyàden" }
+    ];
+
+    const mesiBg = [
+      "януари", "февруари", "март", "април", "май", "юни",
+      "юли", "август", "септември", "октомври", "ноември", "декември"
+    ];
+
+    function renderCalendario() {
+      const oggi = new Date();
+      const anno = oggi.getFullYear();
+      const mese = oggi.getMonth();
+      const giornoOggi = oggi.getDate();
+
+      const meseIt = oggi.toLocaleDateString("it-IT", { month: "long" });
+      document.getElementById("calMonthYear").textContent = `${meseIt} ${anno}`;
+      document.getElementById("calBgSub").textContent = `${mesiBg[mese]} ${anno}`;
+
+      const primoGiorno = new Date(anno, mese, 1);
+      const offsetLunedi = (primoGiorno.getDay() + 6) % 7;
+      const giorniNelMese = new Date(anno, mese + 1, 0).getDate();
+
+      const calDays = document.getElementById("calDays");
+      calDays.innerHTML = "";
+
+      for (let i = 0; i < offsetLunedi; i++) {
+        const empty = document.createElement("div");
+        empty.className = "cal-day empty";
+        calDays.appendChild(empty);
+      }
+
+      for (let d = 1; d <= giorniNelMese; d++) {
+        const cell = document.createElement("div");
+        cell.className = "cal-day" + (d === giornoOggi ? " today" : "");
+        cell.textContent = d;
+        calDays.appendChild(cell);
+      }
+    }
+
+    let voceBulgaraDisponibile = null;
+
+    function aggiornaVociBulgare() {
+      if (!("speechSynthesis" in window)) return;
+      const voci = window.speechSynthesis.getVoices();
+      voceBulgaraDisponibile = voci.find(v => v.lang && v.lang.toLowerCase().startsWith("bg")) || null;
+    }
+
+    if ("speechSynthesis" in window) {
+      aggiornaVociBulgare();
+      window.speechSynthesis.onvoiceschanged = aggiornaVociBulgare;
+    }
+
+    function pronunciaBulgaro(testo, btnElement = null) {
+      if (!("speechSynthesis" in window)) {
+        alert("La sintesi vocale non è supportata in questo browser.");
+        return;
+      }
+
+      const testoPulito = testo.replace(/\s*\/\s*/g, ", ");
+
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(testoPulito);
+      utterance.lang = "bg-BG";
+      utterance.rate = 0.9;
+
+      if (voceBulgaraDisponibile) {
+        utterance.voice = voceBulgaraDisponibile;
+      }
+
+      document.querySelectorAll(".btn-audio.speaking").forEach(b => b.classList.remove("speaking"));
+      if (btnElement) btnElement.classList.add("speaking");
+
+      utterance.onend = () => {
+        if (btnElement) btnElement.classList.remove("speaking");
+      };
+      utterance.onerror = () => {
+        if (btnElement) btnElement.classList.remove("speaking");
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    const btnModeScheda = document.getElementById("btnModeScheda");
+    const btnModeTest = document.getElementById("btnModeTest");
+    const viewScheda = document.getElementById("viewScheda");
+    const viewTest = document.getElementById("viewTest");
+    const filtroSelect = document.getElementById("filtroCategoria");
+    const btnMescola = document.getElementById("btnMescola");
+
+    const contatoreScheda = document.getElementById("contatoreScheda");
+    const btnParola = document.getElementById("btnParola");
+    const risultato = document.getElementById("risultato");
+    const btnPrecedente = document.getElementById("btnPrecedente");
+    const btnProssima = document.getElementById("btnProssima");
+
+    const contatoreTest = document.getElementById("contatoreTest");
+    const quizParolaIt = document.getElementById("quizParolaIt");
+    const scelteContainer = document.getElementById("scelteContainer");
+    const feedbackTest = document.getElementById("feedbackTest");
+    const btnProssimaDomanda = document.getElementById("btnProssimaDomanda");
+    const punteggioBadge = document.getElementById("punteggioBadge");
+
+    let modalita = "scheda";
+    let listaAttiva = [...parole];
+    let indice = 0;
+    let rispostaData = false;
+    let puntiCorretti = 0;
+    let totaleRisposte = 0;
+
+    function aggiornaPunteggio() {
+      punteggioBadge.textContent = `Punti: ${puntiCorretti} / ${totaleRisposte}`;
+    }
+
+    function popolaCategorie() {
+      const categorie = ["Tutte le categorie", ...new Set(parole.map(p => p.cat))];
+      filtroSelect.innerHTML = "";
+      categorie.forEach(cat => {
+        const opt = document.createElement("option");
+        opt.value = cat;
+        opt.textContent = cat;
+        filtroSelect.appendChild(opt);
+      });
+    }
+
+    function mescolaArray(arr) {
+      const copia = [...arr];
+      for (let i = copia.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copia[i], copia[j]] = [copia[j], copia[i]];
+      }
+      return copia;
+    }
+
+    function renderScheda() {
+      if (!listaAttiva.length) return;
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      const corrente = listaAttiva[indice];
+      contatoreScheda.textContent = `${corrente.cat} • ${indice + 1}/${listaAttiva.length}`;
+      btnParola.textContent = corrente.it;
+      risultato.innerHTML = '<span class="hint">Clicca sul bottone in alto per vedere il bulgaro</span>';
+    }
+
+    function generaDomandaTest() {
+      if (!listaAttiva.length) return;
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      rispostaData = false;
+      feedbackTest.className = "feedback";
+      feedbackTest.textContent = "";
+
+      const corrente = listaAttiva[indice];
+      contatoreTest.textContent = `${corrente.cat} • Domanda ${indice + 1}/${listaAttiva.length}`;
+      quizParolaIt.textContent = corrente.it;
+
+      const candidatiDistrattori = parole.filter(p => p.bg !== corrente.bg);
+      const distrattori = mescolaArray(candidatiDistrattori).slice(0, 3);
+      const opzioni = mescolaArray([corrente, ...distrattori]);
+
+      scelteContainer.innerHTML = "";
+      opzioni.forEach(opzione => {
+        const row = document.createElement("div");
+        row.className = "choice-row";
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-btn";
+        btn.innerHTML = `
+          <div>
+            <div class="choice-bg">${opzione.bg}</div>
+            <div class="choice-sub">${opzione.pronuncia}</div>
+          </div>
+          <span class="choice-sub">Seleziona</span>
+        `;
+
+        const audioBtn = document.createElement("button");
+        audioBtn.type = "button";
+        audioBtn.className = "choice-audio-btn";
+        audioBtn.title = "Ascolta in bulgaro";
+        audioBtn.setAttribute("aria-label", `Ascolta ${opzione.bg} in bulgaro`);
+        audioBtn.textContent = "🔊";
+        audioBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          pronunciaBulgaro(opzione.bg, audioBtn);
+        });
+
+        btn.addEventListener("click", () => {
+          if (rispostaData) return;
+          rispostaData = true;
+          totaleRisposte++;
+
+          const tuttiBottoni = scelteContainer.querySelectorAll(".choice-btn");
+          tuttiBottoni.forEach(b => (b.disabled = true));
+
+          const isCorretta = opzione.bg === corrente.bg;
+          if (isCorretta) {
+            puntiCorretti++;
+            btn.classList.add("correct");
+            btn.querySelector("span:last-child").textContent = "✓ Corretto";
+            feedbackTest.className = "feedback show ok";
+            feedbackTest.textContent = `Esatto! "${corrente.it}" = ${corrente.bg} (${corrente.pronuncia})`;
+          } else {
+            btn.classList.add("wrong");
+            btn.querySelector("span:last-child").textContent = "✕ Errato";
+            tuttiBottoni.forEach(b => {
+              if (b.querySelector(".choice-bg").textContent === corrente.bg) {
+                b.classList.add("correct");
+                b.querySelector("span:last-child").textContent = "✓ Risposta giusta";
+              }
+            });
+            feedbackTest.className = "feedback show ko";
+            feedbackTest.textContent = `Non proprio. La risposta giusta è: ${corrente.bg} (${corrente.pronuncia})`;
+          }
+          aggiornaPunteggio();
+        });
+
+        row.appendChild(btn);
+        row.appendChild(audioBtn);
+        scelteContainer.appendChild(row);
+      });
+    }
+
+    function aggiornaVista() {
+      if (modalita === "scheda") {
+        viewScheda.classList.remove("hidden");
+        viewTest.classList.add("hidden");
+        btnModeScheda.classList.add("active");
+        btnModeTest.classList.remove("active");
+        renderScheda();
+      } else {
+        viewScheda.classList.add("hidden");
+        viewTest.classList.remove("hidden");
+        btnModeTest.classList.add("active");
+        btnModeScheda.classList.remove("active");
+        generaDomandaTest();
+      }
+    }
+
+    const alphaGrid = document.getElementById("alphaGrid");
+    const alphaDetail = document.getElementById("alphaDetail");
+    const alphaDetailTitle = document.getElementById("alphaDetailTitle");
+    const alphaDetailInfo = document.getElementById("alphaDetailInfo");
+    const btnAscoltaLettera = document.getElementById("btnAscoltaLettera");
+    let letteraSelezionata = null;
+
+    function renderAlfabeto() {
+      alphaGrid.innerHTML = "";
+      alfabetoBg.forEach(item => {
+        const tile = document.createElement("button");
+        tile.type = "button";
+        tile.className = "letter-tile";
+        tile.innerHTML = `
+          <div class="letter-pair">${item.pair}</div>
+          <div class="letter-sound">${item.suono}</div>
+          <div class="letter-hint">${item.nome}</div>
+        `;
+        tile.addEventListener("click", () => {
+          letteraSelezionata = item;
+          alphaDetail.classList.remove("hidden");
+          alphaDetailTitle.textContent = `${item.pair} — "${item.nome}" (${item.suono})`;
+          alphaDetailInfo.textContent = item.nota;
+          pronunciaBulgaro(item.nome, btnAscoltaLettera);
+        });
+        alphaGrid.appendChild(tile);
+      });
+    }
+
+    btnAscoltaLettera.addEventListener("click", () => {
+      if (letteraSelezionata) {
+        pronunciaBulgaro(letteraSelezionata.nome, btnAscoltaLettera);
+      }
+    });
+
+    const filtroNumeri = document.getElementById("filtroNumeri");
+    const numTableBody = document.getElementById("numTableBody");
+
+    function renderNumeri() {
+      const filtro = filtroNumeri.value;
+      const righe = filtro === "tutti"
+        ? numeriBg
+        : numeriBg.filter(r => r.gruppo === filtro);
+
+      numTableBody.innerHTML = "";
+      righe.forEach(r => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="num-val">${r.n}</td>
+          <td>
+            <div class="num-bg">${r.card}</div>
+            <div class="num-pron">${r.pronCard}</div>
+          </td>
+          <td>
+            <div class="num-bg">${r.ord}</div>
+            <div class="num-pron">${r.pronOrd}</div>
+          </td>
+          <td>
+            <button type="button" class="mini-listen" title="Ascolta cardinale" aria-label="Ascolta ${r.card}">🔊</button>
+          </td>
+        `;
+        tr.querySelector(".mini-listen").addEventListener("click", (e) => {
+          const primaForma = r.card.split("/")[0].trim();
+          pronunciaBulgaro(primaForma, e.currentTarget);
+        });
+        numTableBody.appendChild(tr);
+      });
+    }
+
+    btnModeScheda.addEventListener("click", () => {
+      modalita = "scheda";
+      aggiornaVista();
+    });
+
+    btnModeTest.addEventListener("click", () => {
+      modalita = "test";
+      aggiornaVista();
+    });
+
+    filtroSelect.addEventListener("change", () => {
+      const scelta = filtroSelect.value;
+      listaAttiva = scelta === "Tutte le categorie"
+        ? [...parole]
+        : parole.filter(p => p.cat === scelta);
+      indice = 0;
+      aggiornaVista();
+    });
+
+    btnMescola.addEventListener("click", () => {
+      listaAttiva = mescolaArray(listaAttiva);
+      indice = 0;
+      aggiornaVista();
+    });
+
+    btnParola.addEventListener("click", () => {
+      const corrente = listaAttiva[indice];
+      aggiornaVociBulgare();
+      const avvisoVoce = voceBulgaraDisponibile
+        ? ""
+        : `<div class="audio-note">Se non senti voce bulgara, puoi installarla in Windows: Impostazioni → Ora e lingua → Sintesi vocale → Bulgaro.</div>`;
+
+      risultato.innerHTML = `
+        <div class="bulgaro">${corrente.bg}</div>
+        <div class="pronuncia">Pronuncia: ${corrente.pronuncia}</div>
+        ${corrente.nota ? `<div class="nota">${corrente.nota}</div>` : ""}
+        <button id="btnAscoltaScheda" class="btn-audio" type="button">🔊 Ascolta in bulgaro</button>
+        ${avvisoVoce}
+      `;
+
+      document.getElementById("btnAscoltaScheda").addEventListener("click", (e) => {
+        pronunciaBulgaro(corrente.bg, e.currentTarget);
+      });
+    });
+
+    btnProssima.addEventListener("click", () => {
+      indice = (indice + 1) % listaAttiva.length;
+      renderScheda();
+    });
+
+    btnPrecedente.addEventListener("click", () => {
+      indice = (indice - 1 + listaAttiva.length) % listaAttiva.length;
+      renderScheda();
+    });
+
+    btnProssimaDomanda.addEventListener("click", () => {
+      indice = (indice + 1) % listaAttiva.length;
+      generaDomandaTest();
+    });
+
+    filtroNumeri.addEventListener("change", renderNumeri);
+
+    renderCalendario();
+    popolaCategorie();
+    aggiornaPunteggio();
+    aggiornaVista();
+    renderAlfabeto();
+    renderNumeri();
+  </script>
+</body>
+</html>
