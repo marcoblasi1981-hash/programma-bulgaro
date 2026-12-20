@@ -650,6 +650,7 @@
           <div class="mode-switch" role="tablist">
             <button id="btnModeScheda" class="mode-btn active" type="button">Schede</button>
             <button id="btnModeTest" class="mode-btn" type="button">Test</button>
+            <button id="btnModeEsame" class="mode-btn" type="button">Esame (15)</button>
           </div>
           <div id="punteggioBadge" class="meta" style="margin:0;"></div>
         </div>
@@ -677,6 +678,27 @@
             <div class="quiz-label">Scegli la traduzione corretta in bulgaro</div>
             <div id="quizParolaIt" class="quiz-word"></div>
           </div>
+          <div id="viewEsame" class="hidden">
+  <div class="controls">
+    <select id="selectTestoEsame" aria-label="Scegli testo"></select>
+    <button id="btnAscoltaTesto" class="btn-small" type="button">🔊 Ascolta testo</button>
+    <button id="btnToggleTrad" class="btn-small" type="button">Mostra traduzione</button>
+  </div>
+
+  <div class="quiz-prompt" style="text-align:left;">
+    <div id="esameTitolo" class="quiz-label"></div>
+    <div id="esameTestoBg" style="font-size:1.05rem; line-height:1.5; font-weight:600; color:var(--text);"></div>
+    <div id="esameTradIt" class="nota hidden" style="margin-top:8px; padding-top:8px; border-top:1px solid #bfdbfe;"></div>
+  </div>
+
+  <div id="esameDomandeContainer" style="display:flex; flex-direction:column; gap:14px;"></div>
+  <div id="esameRisultato" class="feedback" style="margin-top:14px;"></div>
+
+  <div class="footer-btns">
+    <button id="btnPrevTesto" class="btn-nav secondary" type="button">← Precedente</button>
+    <button id="btnNextTesto" class="btn-nav" type="button">Successivo →</button>
+  </div>
+</div>
           <div id="scelteContainer" class="choices"></div>
           <div id="feedbackTest" class="feedback"></div>
           <div class="footer-btns">
@@ -716,6 +738,262 @@
   </div>
 
   <script>
+    const testiEsame = [
+  {
+    titolo: "Наем на жилище",
+    testoBg: "Давам под наем двустаен апартамент в центъра на град Варна. Жилището има спалня, кухня и баня. В него има пералня, хладилник и нов телевизор. Наемът е шестстотин евро на месец, без включени сметки за ток и вода. Търсим наематели без домашни любимци. За огледи се обаждайте само следобед на телефон 0884567894.",
+    traduzioneIt: "",
+    domande: [
+      {
+        q: "Кое от следните неща НЕ е включено в месечния наем?",
+        opzioni: [
+          "А) Използването на пералнята",
+          "Б) Кухнята и банята",
+          "В) Битови нужди",
+          "Г) Използването на хладилника"
+        ],
+        corretta: 2
+      }
+    ]
+  },
+  {
+    titolo: "Продажба на стари мебели",
+    testoBg: "Продавам голям дървен гардероб и два фотьойла за хол. Мебелите са използвани, но са в много добро състояние. Целият комплект струва двеста евро. Купувачът осигурява сам транспорта от втория етаж на жилищния блок. Моля, обаждайте се на телефон 0888 123 456 всеки ден след шест часа вечерта, без събота и неделя.",
+    traduzioneIt: "",
+    domande: [
+      {
+        q: "Какво трябва да направи купувачът?",
+        opzioni: [
+          "А) Да плати триста евро.",
+          "Б) Да организира сам транспорта.",
+          "В) Да звъни само в събота и неделя.",
+          "Г) Да купи дървения гардероб."
+        ],
+        corretta: 1
+      }
+    ]
+  },
+  {
+    titolo: "Реклама",
+    testoBg: "Новият „Нисан“ е тук. Автомобилът е голям и удобен за път. Съвременните системи помагат на шофьора по време на движение. Сега цената е специална. Първата година ремонтът и прегледът са безплатни, плаща се само годишната застраховка. Искате ли повече информация? Отидете при най-близкия продавач на „Нисан“. Купете новата кола днес, защото утре е късно!",
+    traduzioneIt: "",
+    domande: [
+      {
+        q: "Какво е безплатно през първата година?",
+        opzioni: [
+          "А) Новият голям и удобен автомобил „Нисан“",
+          "Б) Годишната застраховка",
+          "В) Допълнителната информация",
+          "Г) Ремонтът и прегледът през първата година"
+        ],
+        corretta: 3
+      }
+    ]
+  },
+  {
+    titolo: "Нови приятели",
+    testoBg: "Здравейте! Казвам се Анна. Търся нови приятели за разговори на български език. Живея в центъра на град София и работя като учителка. Обичам да чета книги и да слушам музика. Всяка сутрин пия ароматно кафе в парка. Ако искате да се запознаем, пишете ми лично съобщение в социалната мрежа.",
+    traduzioneIt: "",
+    domande: [
+      {
+        q: "Защо Анна търси контакти в социалната мрежа?",
+        opzioni: [
+          "А) Търси нова работа.",
+          "Б) Търси нови приятели за разговори на български език.",
+          "В) Търси нови приятели за сутрешното си кафе в парка.",
+          "Г) Обича да чете книги."
+        ],
+        corretta: 1
+      }
+    ]
+  },
+  {
+    titolo: "Нашата клиника",
+    testoBg: "Здравейте! Аз съм зъболекар и работя в град София. Нашата клиника е много голяма и модерна. Тя разполага с добре оборудвани кабинети и съвременна техника. Предлагаме различни стоматологични услуги. Приемаме нови пациенти през цялата седмица. За повече информация и запазване на час можете да се обадите на телефон: 0899506776.",
+    traduzioneIt: "",
+    domande: [
+      {
+        q: "Какво предлага клиниката?",
+        opzioni: [
+          "А) Различни дентални услуги.",
+          "Б) Стоматологични услуги за деца.",
+          "В) Приема пациенти в понеделник.",
+          "Г) Запазване на час в администрацията."
+        ],
+        corretta: 0
+      }
+    ]
+  },
+  {
+    titolo: "Лична бележка",
+    testoBg: "Ани, излизам по-рано, за да взема цветя за рождения ден на баба ти. Моите ключове от апартамента оставям на леля ти Катя от третия етаж. Вземи ги и ме чакай вкъщи. Червената ти рокля е изгладена и е на закачалка в спалнята. Моля те да сложиш храна на рибките.",
+    traduzioneIt: "",
+    domande: [
+      {
+        q: "Какво трябва да направи Ани?",
+        opzioni: [
+          "А) Да купи цветя за баба си.",
+          "Б) Да изглади роклята и да смени водата на рибките.",
+          "В) Да чака при леля Катя.",
+          "Г) Да вземе ключовете от леля Катя и да чака у дома."
+        ],
+        corretta: 3
+      }
+    ]
+  },
+  {
+    titolo: "Известие (отдел „Логистика“)",
+    testoBg: "Информираме всички служители от фирмата, че в петък, 14 ноември, 2026 г., отдел „Логистика“ остава временно затворен от 12:00 до 17:00 часа, поради проверка и поддръжка на компютърната мрежа. За всички спешни въпроси се обръщайте към Централата на секретариата, която се намира на втория етаж вляво от Дирекцията.",
+    traduzioneIt: "",
+    domande: [
+      {
+        q: "Защо отдел „Логистика“ ще бъде затворен във петък следобед?",
+        opzioni: [
+          "А) Поради спешни въпроси.",
+          "Б) Заради контрол и мрежова поддръжка.",
+          "В) Поради преместване на втория етаж.",
+          "Г) Заради ремонт в централата."
+        ],
+        corretta: 1
+      }
+    ]
+  },
+  {
+    titolo: "Известие за ремонт на магистрала",
+    testoBg: "Внимание, шофьори! От понеделник има ремонт на магистрала „Тракия“. Пътят е затворен в посока Пловдив. Ремонтът ще продължи пет дни. Моля, карайте бавно и внимателно! Използвайте пътя през града. За въпроси се обадете на телефон 1234. Благодарим ви за разбирането!",
+    traduzioneIt: "",
+    domande: [
+      {
+        q: "Това известие дава сведения за:",
+        opzioni: [
+          "А) Десетдневен ремонт на магистрала.",
+          "Б) Ремонтни дейности на магистралата.",
+          "В) Пътят в посока Пловдив е отворен.",
+          "Г) Пътят през града е затворен."
+        ],
+        corretta: 1
+      }
+    ]
+  },
+  {
+    titolo: "Рецепта за шопска салата",
+    testoBg: "Приготвяме традиционна шопска салата бързо и лесно. Първо режем домати и краставици на кубчета. Добавяме нарязана прясна червена или зелена чушка и ситно нарязан бял или червен лук. Посоляваме зеленчуците, поливаме с малко зехтин и разбъркваме добре. Накрая настъргваме отгоре обилно бяло сирене и украсяваме с магданоз. Сервираме салатата веднага.",
+    traduzioneIt: "",
+    domande: [
+      {
+        q: "Какво слагаме накрая върху салатата?",
+        opzioni: [
+          "А) Нарязани домати.",
+          "Б) Нарязана червена чушка.",
+          "В) Нарязан бял лук.",
+          "Г) Рендосано сирене и магданоз."
+        ],
+        corretta: 3
+      }
+    ]
+  },
+  {
+    titolo: "Инструкция за пътуване със самолет",
+    testoBg: "Пътувате със самолет? Ето какво трябва да направите! Първо, взимате личната си карта или паспорт. Пристигате на летището два часа по-рано преди полета. Показвате билета и багажа си на гишето. Минавате през проверката за сигурност. След това отивате до вашия изход. Качвате се в самолета навреме. Приятно пътуване!",
+    traduzioneIt: "",
+    domande: [
+      {
+        q: "Кога трябва да пристигнете на летището?",
+        opzioni: [
+          "А) Десет минути преди полета.",
+          "Б) Няколко часа предварително.",
+          "В) В деня преди полета.",
+          "Г) Преди кацането на самолета."
+        ],
+        corretta: 1
+      }
+    ]
+  },
+  {
+    titolo: "Лекарствен продукт",
+    testoBg: "Този лекарствен продукт трябва да се приема след консултация с лекар. Не превишавайте определената дневна доза! Съхранявайте го на сухо и тъмно място при температура до 25 °C. Избягвайте пряка слънчева светлина и близост до отоплителни уреди. Дръжте опаковката на сигурно място, недостъпно за малки деца. Преди употреба прочетете внимателно инструкциите.",
+    traduzioneIt: "",
+    domande: [
+      {
+        q: "Какви са указанията за употреба на лекарствения продукт?",
+        opzioni: [
+          "А) Използва се от деца.",
+          "Б) Запазете опаковката.",
+          "В) Приема се по лекарско предписание.",
+          "Г) Съхранява се на топло място."
+        ],
+        corretta: 2
+      }
+    ]
+  },
+  {
+    titolo: "Исторически музей",
+    testoBg: "Ако желаете да посетите Историческия музей, най-удобно е да използвате автобус номер 10. Слизате на петата спирка и продължавате направо. При светофара завивате наляво, пресичате парка и срещу него е Градската библиотека. Музеят се намира вляво от нея. Сградата е червена на цвят и има красива архитектура.",
+    traduzioneIt: "",
+    domande: [
+      {
+        q: "Къде се намира Историческия музей?",
+        opzioni: [
+          "А) На петата спирка с автобус номер 10.",
+          "Б) В парка.",
+          "В) Вляво от градската библиотека.",
+          "Г) До светофара."
+        ],
+        corretta: 2
+      }
+    ]
+  },
+  {
+    titolo: "Работен ден в офиса",
+    testoBg: "Мартин работи като IT специалист в международната компания „Нови технологии“. Всеки ден той е в офиса. Сяда пред компютъра в осем и половина сутринта. Мартин проверява имейли си, пише програми и помага на своите нови колеги. В дванадесет часа той обядва с екипа си в малкия ресторант до офиса.",
+    traduzioneIt: "",
+    domande: [
+      {
+        q: "С какво се занимава Мартин на работното си място?",
+        opzioni: [
+          "А) Обядва с екипа си.",
+          "Б) Продава компютри и телефони.",
+          "В) Проверява имейли и пише програми.",
+          "Г) Готви храна в ресторанта."
+        ],
+        corretta: 2
+      }
+    ]
+  },
+  {
+    titolo: "Диалог — Представяне",
+    testoBg: "— Здравейте, приятели! Това са нашите гости. — Здравейте, ние сме студенти от групата по български език. Аз съм Моника. До прозореца е Кристина, тя е от Германия. В България е от три месеца. До нея е Яна от Чехия. Тя е тук от една година. До Яна е Пиетро. Той е от Италия. — Това е работната зала. Тук са компютрите, книгите и списанията.",
+    traduzioneIt: "",
+    domande: [
+      {
+        q: "Откъде е Кристина?",
+        opzioni: [
+          "А) Тя е от България.",
+          "Б) Италианка е.",
+          "В) Германка е.",
+          "Г) Тя е от Чехия."
+        ],
+        corretta: 2
+      }
+    ]
+  },
+  {
+    titolo: "Служебно пътуване с влак",
+    testoBg: "Елена пътува с бързия влак за Пловдив рано сутринта. Тя отива там на важна служебна среща с нови партньори. По време на пътуването Елена чете служебни документи на своя лаптоп и пие горещо кафе. Влакът пристига точно в единадесет часа на Пловдивската гара и тя веднага взема такси до офиса.",
+    traduzioneIt: "",
+    domande: [
+      {
+        q: "Какво прави Елена, докато пътува във влака?",
+        opzioni: [
+          "А) Поръчва такси от гарата.",
+          "Б) Чете документи и пие кафе.",
+          "В) Разговаря с новите партньори."
+        ],
+        corretta: 1
+      }
+    ]
+  }
+];
     const parole = [
       { cat: "Saluti e cortesia", it: "Grazie", bg: "Благодаря / Мерси", pronuncia: "blagodarià / mersì", nota: "" },
       { cat: "Saluti e cortesia", it: "Prego", bg: "Моля", pronuncia: "mòlya", nota: "" },
@@ -1101,6 +1379,120 @@
     }
 
     function aggiornaVista() {
+      const btnModeEsame = document.getElementById("btnModeEsame");
+const viewEsame = document.getElementById("viewEsame");
+const selectTestoEsame = document.getElementById("selectTestoEsame");
+const esameTitolo = document.getElementById("esameTitolo");
+const esameTestoBg = document.getElementById("esameTestoBg");
+const esameTradIt = document.getElementById("esameTradIt");
+const esameDomandeContainer = document.getElementById("esameDomandeContainer");
+const esameRisultato = document.getElementById("esameRisultato");
+const btnToggleTrad = document.getElementById("btnToggleTrad");
+
+let idxTesto = 0;
+
+function aggiornaVista() {
+  viewScheda.classList.add("hidden");
+  viewTest.classList.add("hidden");
+  viewEsame.classList.add("hidden");
+  btnModeScheda.classList.remove("active");
+  btnModeTest.classList.remove("active");
+  btnModeEsame.classList.remove("active");
+
+  if (modalita === "scheda") {
+    viewScheda.classList.remove("hidden");
+    btnModeScheda.classList.add("active");
+    renderScheda();
+  } else if (modalita === "test") {
+    viewTest.classList.remove("hidden");
+    btnModeTest.classList.add("active");
+    generaDomandaTest();
+  } else {
+    viewEsame.classList.remove("hidden");
+    btnModeEsame.classList.add("active");
+    renderEsame();
+  }
+}
+
+function popolaSelectEsame() {
+  selectTestoEsame.innerHTML = "";
+  testiEsame.forEach((t, i) => {
+    const opt = document.createElement("option");
+    opt.value = i;
+    opt.textContent = `${i + 1}. ${t.titolo}`;
+    selectTestoEsame.appendChild(opt);
+  });
+}
+
+function renderEsame() {
+  if (!testiEsame.length) return;
+  const t = testiEsame[idxTesto];
+  selectTestoEsame.value = idxTesto;
+  esameTitolo.textContent = `Testo ${idxTesto + 1}/${testiEsame.length} • ${t.titolo}`;
+  esameTestoBg.textContent = t.testoBg;
+  esameTradIt.textContent = t.traduzioneIt || "";
+  esameTradIt.classList.add("hidden");
+  btnToggleTrad.textContent = "Mostra traduzione";
+  esameRisultato.className = "feedback";
+  esameDomandeContainer.innerHTML = "";
+
+  let risposteDate = 0;
+  let giuste = 0;
+
+  t.domande.forEach((d, dIdx) => {
+    const box = document.createElement("div");
+    box.style.cssText = "padding:12px; border:1px solid var(--border); border-radius:14px; background:#f8fafc;";
+    const qEl = document.createElement("div");
+    qEl.style.cssText = "font-weight:700; margin-bottom:8px; font-size:0.95rem;";
+    qEl.textContent = `${dIdx + 1}. ${d.q}`;
+    box.appendChild(qEl);
+
+    const scelte = document.createElement("div");
+    scelte.className = "choices";
+    let risposto = false;
+
+    d.opzioni.forEach((op, oIdx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "choice-btn";
+      btn.textContent = op;
+      btn.addEventListener("click", () => {
+        if (risposto) return;
+        risposto = true;
+        risposteDate++;
+        scelte.querySelectorAll("button").forEach((b, bi) => {
+          b.disabled = true;
+          if (bi === d.corretta) b.classList.add("correct");
+        });
+        if (oIdx === d.corretta) {
+          giuste++;
+        } else {
+          btn.classList.add("wrong");
+        }
+        if (risposteDate === t.domande.length) {
+          esameRisultato.className = "feedback show " + (giuste === t.domande.length ? "ok" : "ko");
+          esameRisultato.textContent = `Punteggio testo: ${giuste} / ${t.domande.length}`;
+        }
+      });
+      scelte.appendChild(btn);
+    });
+
+    box.appendChild(scelte);
+    esameDomandeContainer.appendChild(box);
+  });
+}
+
+btnModeEsame.addEventListener("click", () => { modalita = "esame"; aggiornaVista(); });
+selectTestoEsame.addEventListener("change", () => { idxTesto = Number(selectTestoEsame.value); renderEsame(); });
+document.getElementById("btnPrevTesto").addEventListener("click", () => { idxTesto = (idxTesto - 1 + testiEsame.length) % testiEsame.length; renderEsame(); });
+document.getElementById("btnNextTesto").addEventListener("click", () => { idxTesto = (idxTesto + 1) % testiEsame.length; renderEsame(); });
+document.getElementById("btnAscoltaTesto").addEventListener("click", (e) => pronunciaBulgaro(testiEsame[idxTesto].testoBg, e.currentTarget));
+btnToggleTrad.addEventListener("click", () => {
+  const nascosta = esameTradIt.classList.toggle("hidden");
+  btnToggleTrad.textContent = nascosta ? "Mostra traduzione" : "Nascondi traduzione";
+});
+
+popolaSelectEsame();
       if (modalita === "scheda") {
         viewScheda.classList.remove("hidden");
         viewTest.classList.add("hidden");
