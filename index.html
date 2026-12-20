@@ -738,19 +738,26 @@
   </div>
 
   <script>
-    const testiEsame = [
+   const testiEsame = [
   {
     titolo: "Наем на жилище",
     testoBg: "Давам под наем двустаен апартамент в центъра на град Варна. Жилището има спалня, кухня и баня. В него има пералня, хладилник и нов телевизор. Наемът е шестстотин евро на месец, без включени сметки за ток и вода. Търсим наематели без домашни любимци. За огледи се обаждайте само следобед на телефон 0884567894.",
-    traduzioneIt: "",
+    traduzioneIt: "Affitto un appartamento bilocale nel centro di Varna. Ha camera da letto, cucina e bagno. Ci sono lavatrice, frigorifero e TV nuova. L'affitto è di 600 euro al mese, bollette di luce e acqua escluse. Cerchiamo inquilini senza animali domestici. Per visite chiamare solo nel pomeriggio al 0884567894.",
     domande: [
       {
         q: "Кое от следните неща НЕ е включено в месечния наем?",
+        qIt: "Quale delle seguenti cose NON è inclusa nell'affitto mensile?",
         opzioni: [
           "А) Използването на пералнята",
           "Б) Кухнята и банята",
           "В) Битови нужди",
           "Г) Използването на хладилника"
+        ],
+        opzioniIt: [
+          "L'uso della lavatrice",
+          "La cucina e il bagno",
+          "Utenze / esigenze domestiche",
+          "L'uso del frigorifero"
         ],
         corretta: 2
       }
@@ -759,15 +766,22 @@
   {
     titolo: "Продажба на стари мебели",
     testoBg: "Продавам голям дървен гардероб и два фотьойла за хол. Мебелите са използвани, но са в много добро състояние. Целият комплект струва двеста евро. Купувачът осигурява сам транспорта от втория етаж на жилищния блок. Моля, обаждайте се на телефон 0888 123 456 всеки ден след шест часа вечерта, без събота и неделя.",
-    traduzioneIt: "",
+    traduzioneIt: "Vendo un grande armadio in legno e due poltrone da soggiorno. Sono usati ma in ottimo stato. Tutto il set costa 200 euro. L'acquirente provvede al trasporto dal secondo piano. Chiamare lo 0888 123 456 ogni giorno dopo le 18:00, esclusi sabato e domenica.",
     domande: [
       {
         q: "Какво трябва да направи купувачът?",
+        qIt: "Cosa deve fare l'acquirente?",
         opzioni: [
           "А) Да плати триста евро.",
           "Б) Да организира сам транспорта.",
           "В) Да звъни само в събота и неделя.",
           "Г) Да купи дървения гардероб."
+        ],
+        opzioniIt: [
+          "Pagare 300 euro.",
+          "Organizzare da solo il trasporto.",
+          "Chiamare solo sabato e domenica.",
+          "Comprare l'armadio in legno."
         ],
         corretta: 1
       }
@@ -776,15 +790,22 @@
   {
     titolo: "Реклама",
     testoBg: "Новият „Нисан“ е тук. Автомобилът е голям и удобен за път. Съвременните системи помагат на шофьора по време на движение. Сега цената е специална. Първата година ремонтът и прегледът са безплатни, плаща се само годишната застраховка. Искате ли повече информация? Отидете при най-близкия продавач на „Нисан“. Купете новата кола днес, защото утре е късно!",
-    traduzioneIt: "",
+    traduzioneIt: "È arrivata la nuova Nissan. È grande e comoda per viaggiare. I sistemi moderni aiutano alla guida. Ora il prezzo è speciale. Il primo anno riparazione e revisione sono gratis, si paga solo l'assicurazione annuale. Andate dal rivenditore più vicino.",
     domande: [
       {
         q: "Какво е безплатно през първата година?",
+        qIt: "Che cosa è gratuito durante il primo anno?",
         opzioni: [
           "А) Новият голям и удобен автомобил „Нисан“",
           "Б) Годишната застраховка",
           "В) Допълнителната информация",
           "Г) Ремонтът и прегледът през първата година"
+        ],
+        opzioniIt: [
+          "La nuova auto grande e comoda Nissan",
+          "L'assicurazione annuale",
+          "Le informazioni aggiuntive",
+          "La riparazione e la revisione nel primo anno"
         ],
         corretta: 3
       }
@@ -793,15 +814,22 @@
   {
     titolo: "Нови приятели",
     testoBg: "Здравейте! Казвам се Анна. Търся нови приятели за разговори на български език. Живея в центъра на град София и работя като учителка. Обичам да чета книги и да слушам музика. Всяка сутрин пия ароматно кафе в парка. Ако искате да се запознаем, пишете ми лично съобщение в социалната мрежа.",
-    traduzioneIt: "",
+    traduzioneIt: "Ciao! Mi chiamo Anna. Cerco nuovi amici per conversare in bulgaro. Vivo nel centro di Sofia e faccio l'insegnante. Amo leggere e ascoltare musica. Ogni mattina bevo un caffè profumato al parco. Scrivetemi un messaggio privato sui social.",
     domande: [
       {
         q: "Защо Анна търси контакти в социалната мрежа?",
+        qIt: "Perché Anna cerca contatti sui social network?",
         opzioni: [
           "А) Търси нова работа.",
           "Б) Търси нови приятели за разговори на български език.",
           "В) Търси нови приятели за сутрешното си кафе в парка.",
           "Г) Обича да чете книги."
+        ],
+        opzioniIt: [
+          "Cerca un nuovo lavoro.",
+          "Cerca nuovi amici per parlare in bulgaro.",
+          "Cerca nuovi amici per il caffè del mattino al parco.",
+          "Le piace leggere libri."
         ],
         corretta: 1
       }
@@ -810,15 +838,22 @@
   {
     titolo: "Нашата клиника",
     testoBg: "Здравейте! Аз съм зъболекар и работя в град София. Нашата клиника е много голяма и модерна. Тя разполага с добре оборудвани кабинети и съвременна техника. Предлагаме различни стоматологични услуги. Приемаме нови пациенти през цялата седмица. За повече информация и запазване на час можете да се обадите на телефон: 0899506776.",
-    traduzioneIt: "",
+    traduzioneIt: "Salve! Sono un dentista e lavoro a Sofia. La clinica è grande e moderna, con studi attrezzati e tecnologie attuali. Offriamo vari servizi odontoiatrici e accettiamo nuovi pazienti tutta la settimana. Info e appuntamenti: 0899506776.",
     domande: [
       {
         q: "Какво предлага клиниката?",
+        qIt: "Cosa offre la clinica?",
         opzioni: [
           "А) Различни дентални услуги.",
           "Б) Стоматологични услуги за деца.",
           "В) Приема пациенти в понеделник.",
           "Г) Запазване на час в администрацията."
+        ],
+        opzioniIt: [
+          "Vari servizi dentali.",
+          "Servizi odontoiatrici per bambini.",
+          "Riceve pazienti il lunedì.",
+          "Prenotazione in amministrazione."
         ],
         corretta: 0
       }
@@ -827,15 +862,22 @@
   {
     titolo: "Лична бележка",
     testoBg: "Ани, излизам по-рано, за да взема цветя за рождения ден на баба ти. Моите ключове от апартамента оставям на леля ти Катя от третия етаж. Вземи ги и ме чакай вкъщи. Червената ти рокля е изгладена и е на закачалка в спалнята. Моля те да сложиш храна на рибките.",
-    traduzioneIt: "",
+    traduzioneIt: "Ani, esco prima per prendere i fiori per il compleanno di tua nonna. Lascio le mie chiavi a zia Katia del terzo piano. Prendile e aspettami a casa. Il tuo vestito rosso è stirato in camera. Dai da mangiare ai pesci.",
     domande: [
       {
         q: "Какво трябва да направи Ани?",
+        qIt: "Cosa deve fare Ani?",
         opzioni: [
           "А) Да купи цветя за баба си.",
           "Б) Да изглади роклята и да смени водата на рибките.",
           "В) Да чака при леля Катя.",
           "Г) Да вземе ключовете от леля Катя и да чака у дома."
+        ],
+        opzioniIt: [
+          "Comprare i fiori per la nonna.",
+          "Stirare il vestito e cambiare l'acqua ai pesci.",
+          "Aspettare da zia Katia.",
+          "Prendere le chiavi da zia Katia e aspettare a casa."
         ],
         corretta: 3
       }
@@ -844,15 +886,22 @@
   {
     titolo: "Известие (отдел „Логистика“)",
     testoBg: "Информираме всички служители от фирмата, че в петък, 14 ноември, 2026 г., отдел „Логистика“ остава временно затворен от 12:00 до 17:00 часа, поради проверка и поддръжка на компютърната мрежа. За всички спешни въпроси се обръщайте към Централата на секретариата, която се намира на втория етаж вляво от Дирекцията.",
-    traduzioneIt: "",
+    traduzioneIt: "Informiamo che venerdì 14 novembre 2026 il reparto Logistica sarà chiuso dalle 12:00 alle 17:00 per verifica e manutenzione della rete. Per urgenze rivolgersi alla Segreteria centrale al secondo piano, a sinistra della Direzione.",
     domande: [
       {
         q: "Защо отдел „Логистика“ ще бъде затворен във петък следобед?",
+        qIt: "Perché il reparto Logistica sarà chiuso venerdì pomeriggio?",
         opzioni: [
           "А) Поради спешни въпроси.",
           "Б) Заради контрол и мрежова поддръжка.",
           "В) Поради преместване на втория етаж.",
           "Г) Заради ремонт в централата."
+        ],
+        opzioniIt: [
+          "A causa di questioni urgenti.",
+          "Per controllo e manutenzione di rete.",
+          "Per trasferimento al secondo piano.",
+          "Per lavori in sede centrale."
         ],
         corretta: 1
       }
@@ -861,15 +910,22 @@
   {
     titolo: "Известие за ремонт на магистрала",
     testoBg: "Внимание, шофьори! От понеделник има ремонт на магистрала „Тракия“. Пътят е затворен в посока Пловдив. Ремонтът ще продължи пет дни. Моля, карайте бавно и внимателно! Използвайте пътя през града. За въпроси се обадете на телефон 1234. Благодарим ви за разбирането!",
-    traduzioneIt: "",
+    traduzioneIt: "Attenzione automobilisti! Da lunedì lavori sull'autostrada Trakia, chiusa in direzione Plovdiv per cinque giorni. Guidate con prudenza e passate dalla città. Info al 1234.",
     domande: [
       {
         q: "Това известие дава сведения за:",
+        qIt: "Questo avviso fornisce informazioni su:",
         opzioni: [
           "А) Десетдневен ремонт на магистрала.",
           "Б) Ремонтни дейности на магистралата.",
           "В) Пътят в посока Пловдив е отворен.",
           "Г) Пътят през града е затворен."
+        ],
+        opzioniIt: [
+          "Un lavoro autostradale di dieci giorni.",
+          "Lavori di manutenzione sull'autostrada.",
+          "La strada verso Plovdiv è aperta.",
+          "La strada in città è chiusa."
         ],
         corretta: 1
       }
@@ -878,15 +934,22 @@
   {
     titolo: "Рецепта за шопска салата",
     testoBg: "Приготвяме традиционна шопска салата бързо и лесно. Първо режем домати и краставици на кубчета. Добавяме нарязана прясна червена или зелена чушка и ситно нарязан бял или червен лук. Посоляваме зеленчуците, поливаме с малко зехтин и разбъркваме добре. Накрая настъргваме отгоре обилно бяло сирене и украсяваме с магданоз. Сервираме салатата веднага.",
-    traduzioneIt: "",
+    traduzioneIt: "Prepariamo l'insalata shopska: tagliamo a cubetti pomodori e cetrioli, aggiungiamo peperone e cipolla tritati, saliamo e condiamo con olio d'oliva. Infine grattugiamo abbondante formaggio bianco e decoriamo con prezzemolo.",
     domande: [
       {
         q: "Какво слагаме накрая върху салатата?",
+        qIt: "Cosa mettiamo alla fine sopra l'insalata?",
         opzioni: [
           "А) Нарязани домати.",
           "Б) Нарязана червена чушка.",
           "В) Нарязан бял лук.",
           "Г) Рендосано сирене и магданоз."
+        ],
+        opzioniIt: [
+          "Pomodori a fette.",
+          "Peperone rosso a pezzi.",
+          "Cipolla bianca tritata.",
+          "Formaggio grattugiato e prezzemolo."
         ],
         corretta: 3
       }
@@ -895,15 +958,22 @@
   {
     titolo: "Инструкция за пътуване със самолет",
     testoBg: "Пътувате със самолет? Ето какво трябва да направите! Първо, взимате личната си карта или паспорт. Пристигате на летището два часа по-рано преди полета. Показвате билета и багажа си на гишето. Минавате през проверката за сигурност. След това отивате до вашия изход. Качвате се в самолета навреме. Приятно пътуване!",
-    traduzioneIt: "",
+    traduzioneIt: "Viaggiate in aereo? Prendete carta d'identità o passaporto, arrivate in aeroporto due ore prima, mostrate biglietto e bagagli al banco, passate i controlli di sicurezza e andate al gate.",
     domande: [
       {
         q: "Кога трябва да пристигнете на летището?",
+        qIt: "Quando bisogna arrivare in aeroporto?",
         opzioni: [
           "А) Десет минути преди полета.",
           "Б) Няколко часа предварително.",
           "В) В деня преди полета.",
           "Г) Преди кацането на самолета."
+        ],
+        opzioniIt: [
+          "Dieci minuti prima del volo.",
+          "Con qualche ora di anticipo.",
+          "Il giorno prima del volo.",
+          "Prima dell'atterraggio dell'aereo."
         ],
         corretta: 1
       }
@@ -912,15 +982,22 @@
   {
     titolo: "Лекарствен продукт",
     testoBg: "Този лекарствен продукт трябва да се приема след консултация с лекар. Не превишавайте определената дневна доза! Съхранявайте го на сухо и тъмно място при температура до 25 °C. Избягвайте пряка слънчева светлина и близост до отоплителни уреди. Дръжте опаковката на сигурно място, недостъпно за малки деца. Преди употреба прочетете внимателно инструкциите.",
-    traduzioneIt: "",
+    traduzioneIt: "Questo medicinale va assunto dopo consulto medico. Non superare la dose giornaliera. Conservare in luogo asciutto e buio fino a 25 °C, lontano da sole e fonti di calore, fuori dalla portata dei bambini.",
     domande: [
       {
         q: "Какви са указанията за употреба на лекарствения продукт?",
+        qIt: "Quali sono le indicazioni per l'uso del medicinale?",
         opzioni: [
           "А) Използва се от деца.",
           "Б) Запазете опаковката.",
           "В) Приема се по лекарско предписание.",
           "Г) Съхранява се на топло място."
+        ],
+        opzioniIt: [
+          "Viene usato dai bambini.",
+          "Conservare la confezione.",
+          "Si assume su prescrizione medica.",
+          "Si conserva in un luogo caldo."
         ],
         corretta: 2
       }
@@ -929,15 +1006,22 @@
   {
     titolo: "Исторически музей",
     testoBg: "Ако желаете да посетите Историческия музей, най-удобно е да използвате автобус номер 10. Слизате на петата спирка и продължавате направо. При светофара завивате наляво, пресичате парка и срещу него е Градската библиотека. Музеят се намира вляво от нея. Сградата е червена на цвят и има красива архитектура.",
-    traduzioneIt: "",
+    traduzioneIt: "Per il Museo Storico prendete l'autobus 10, scendete alla quinta fermata e andate dritto. Al semaforo svoltate a sinistra, attraversate il parco: di fronte c'è la Biblioteca Comunale e il museo è alla sua sinistra.",
     domande: [
       {
         q: "Къде се намира Историческия музей?",
+        qIt: "Dove si trova il Museo Storico?",
         opzioni: [
           "А) На петата спирка с автобус номер 10.",
           "Б) В парка.",
           "В) Вляво от градската библиотека.",
           "Г) До светофара."
+        ],
+        opzioniIt: [
+          "Alla quinta fermata dell'autobus 10.",
+          "Nel parco.",
+          "A sinistra della biblioteca comunale.",
+          "Accanto al semaforo."
         ],
         corretta: 2
       }
@@ -946,15 +1030,22 @@
   {
     titolo: "Работен ден в офиса",
     testoBg: "Мартин работи като IT специалист в международната компания „Нови технологии“. Всеки ден той е в офиса. Сяда пред компютъра в осем и половина сутринта. Мартин проверява имейли си, пише програми и помага на своите нови колеги. В дванадесет часа той обядва с екипа си в малкия ресторант до офиса.",
-    traduzioneIt: "",
+    traduzioneIt: "Martin è specialista IT presso 'Novi Tehnologii'. Alle 8:30 è al computer, controlla le email, scrive programmi e aiuta i colleghi. Alle 12:00 pranza con il team nel ristorantino vicino all'ufficio.",
     domande: [
       {
         q: "С какво се занимава Мартин на работното си място?",
+        qIt: "Di cosa si occupa Martin sul posto di lavoro?",
         opzioni: [
           "А) Обядва с екипа си.",
           "Б) Продава компютри и телефони.",
           "В) Проверява имейли и пише програми.",
           "Г) Готви храна в ресторанта."
+        ],
+        opzioniIt: [
+          "Pranza con il suo team.",
+          "Vende computer e telefoni.",
+          "Controlla le email e scrive programmi.",
+          "Cucina nel ristorante."
         ],
         corretta: 2
       }
@@ -963,15 +1054,22 @@
   {
     titolo: "Диалог — Представяне",
     testoBg: "— Здравейте, приятели! Това са нашите гости. — Здравейте, ние сме студенти от групата по български език. Аз съм Моника. До прозореца е Кристина, тя е от Германия. В България е от три месеца. До нея е Яна от Чехия. Тя е тук от една година. До Яна е Пиетро. Той е от Италия. — Това е работната зала. Тук са компютрите, книгите и списанията.",
-    traduzioneIt: "",
+    traduzioneIt: "Siamo studenti di bulgaro: io sono Monika, vicino alla finestra c'è Kristina (dalla Germania, da 3 mesi), accanto Jana (dalla Repubblica Ceca, da 1 anno) e poi Pietro (dall'Italia).",
     domande: [
       {
         q: "Откъде е Кристина?",
+        qIt: "Di dov'è Kristina?",
         opzioni: [
           "А) Тя е от България.",
           "Б) Италианка е.",
           "В) Германка е.",
           "Г) Тя е от Чехия."
+        ],
+        opzioniIt: [
+          "È della Bulgaria.",
+          "È italiana.",
+          "È tedesca.",
+          "È della Repubblica Ceca."
         ],
         corretta: 2
       }
@@ -980,14 +1078,22 @@
   {
     titolo: "Служебно пътуване с влак",
     testoBg: "Елена пътува с бързия влак за Пловдив рано сутринта. Тя отива там на важна служебна среща с нови партньори. По време на пътуването Елена чете служебни документи на своя лаптоп и пие горещо кафе. Влакът пристига точно в единадесет часа на Пловдивската гара и тя веднага взема такси до офиса.",
-    traduzioneIt: "",
+    traduzioneIt: "Elena viaggia in treno veloce per Plovdiv la mattina presto per una riunione di lavoro. Legge documenti sul laptop e beve caffè caldo. Arriva alle 11:00 e prende un taxi per l'ufficio.",
     domande: [
       {
         q: "Какво прави Елена, докато пътува във влака?",
+        qIt: "Cosa fa Elena mentre viaggia in treno?",
         opzioni: [
           "А) Поръчва такси от гарата.",
           "Б) Чете документи и пие кафе.",
-          "В) Разговаря с новите партньори."
+          "В) Разговаря с новите партньори.",
+          "Г) Спи на горния етаж."
+        ],
+        opzioniIt: [
+          "Ordina un taxi dalla stazione.",
+          "Legge documenti e beve caffè.",
+          "Parla con i nuovi partner.",
+          "Dorme al piano superiore."
         ],
         corretta: 1
       }
@@ -1436,16 +1542,27 @@ function renderEsame() {
   esameRisultato.className = "feedback";
   esameDomandeContainer.innerHTML = "";
 
+  let traduzioniVisibili = false;
   let risposteDate = 0;
   let giuste = 0;
+
+  const tradNodes = [];
 
   t.domande.forEach((d, dIdx) => {
     const box = document.createElement("div");
     box.style.cssText = "padding:12px; border:1px solid var(--border); border-radius:14px; background:#f8fafc;";
+
     const qEl = document.createElement("div");
-    qEl.style.cssText = "font-weight:700; margin-bottom:8px; font-size:0.95rem;";
+    qEl.style.cssText = "font-weight:700; margin-bottom:4px; font-size:0.95rem;";
     qEl.textContent = `${dIdx + 1}. ${d.q}`;
     box.appendChild(qEl);
+
+    const qItEl = document.createElement("div");
+    qItEl.className = "nota hidden";
+    qItEl.style.cssText = "margin-bottom:8px; font-style:italic;";
+    qItEl.textContent = d.qIt ? `IT: ${d.qIt}` : "";
+    box.appendChild(qItEl);
+    tradNodes.push(qItEl);
 
     const scelte = document.createElement("div");
     scelte.className = "choices";
@@ -1455,7 +1572,24 @@ function renderEsame() {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "choice-btn";
-      btn.textContent = op;
+
+      const wrap = document.createElement("div");
+      wrap.style.textAlign = "left";
+
+      const mainTxt = document.createElement("div");
+      mainTxt.className = "choice-bg";
+      mainTxt.style.fontSize = "0.95rem";
+      mainTxt.textContent = op;
+      wrap.appendChild(mainTxt);
+
+      const subTxt = document.createElement("div");
+      subTxt.className = "choice-sub hidden";
+      subTxt.textContent = (d.opzioniIt && d.opzioniIt[oIdx]) ? `IT: ${d.opzioniIt[oIdx]}` : "";
+      wrap.appendChild(subTxt);
+      tradNodes.push(subTxt);
+
+      btn.appendChild(wrap);
+
       btn.addEventListener("click", () => {
         if (risposto) return;
         risposto = true;
@@ -1474,12 +1608,24 @@ function renderEsame() {
           esameRisultato.textContent = `Punteggio testo: ${giuste} / ${t.domande.length}`;
         }
       });
+
       scelte.appendChild(btn);
     });
 
     box.appendChild(scelte);
     esameDomandeContainer.appendChild(box);
   });
+
+  btnToggleTrad.onclick = () => {
+    traduzioniVisibili = !traduzioniVisibili;
+    if (t.traduzioneIt) {
+      esameTradIt.classList.toggle("hidden", !traduzioniVisibili);
+    }
+    tradNodes.forEach(el => {
+      if (el.textContent) el.classList.toggle("hidden", !traduzioniVisibili);
+    });
+    btnToggleTrad.textContent = traduzioniVisibili ? "Nascondi traduzione" : "Mostra traduzione";
+  };
 }
 
 btnModeEsame.addEventListener("click", () => { modalita = "esame"; aggiornaVista(); });
